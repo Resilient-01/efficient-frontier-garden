@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Efficient Frontier Garden</title>
+  <meta name="description" content="An interactive garden that teaches portfolio theory.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <h1>Efficient Frontier Garden</h1>
+    <p class="sub">Portfolio theory, grown instead of calculated. Shape a mix of six plants, then watch how the garden copes.</p>
+
+    <canvas id="cv" role="img" aria-label="A garden of six plants under a chart of risk and return"></canvas>
+
+    <div class="stats" aria-live="polite">
+      <div><small>Return per year</small><b id="ret">–</b></div>
+      <div><small>Risk</small><b id="risk">–</b></div>
+      <div><small>Return per unit of risk</small><b id="shp">–</b></div>
+      <div><small>Rough year</small><b id="stm">–</b></div>
+    </div>
+
+    <div class="btns">
+      <button id="best" type="button">Grow the best garden</button>
+      <button id="even" type="button">Plant evenly</button>
+      <button id="storm" type="button">Send a storm</button>
+    </div>
+
+    <section class="ctl">
+      <div id="rows"></div>
+      <div class="dial">
+        <b>How tightly do they move together?</b><br>
+        <span id="dl">as observed</span>
+        <input type="range" id="dial" min="-100" max="100" value="0" aria-label="Correlation between plants">
+      </div>
+    </section>
+
+    <details>
+      <summary>What am I looking at?</summary>
+      <p>The sky is a chart of risk (across) against return (up). Each faint dot is a possible mix. The vine is the best return available at each level of risk, the efficient frontier. Tap or drag in the sky to jump to a mix on the vine.</p>
+      <p>The bloom is your mix. It opens when you sit near the vine and closes when you leave return on the table.</p>
+      <p>In the garden, more plants means more weight, taller means higher expected return, and more sway means more volatility. A pale, drooping plant adds more risk than its share. A plant that thrives is a diversifier. Roots thicken where holdings move together.</p>
+      <p>The storm is a rough year for global equities (down 1.2 standard deviations). Every other plant takes the hit its correlation implies, so a huddled garden suffers most.</p>
+    </details>
+
+    <footer>Illustrative numbers for learning, not investment advice.</footer>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
